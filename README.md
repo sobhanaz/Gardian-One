@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/platform-Web-blue.svg)
 ![Language](https://img.shields.io/badge/language-English-green.svg)
 
-**🌐 [Live Project](https://sobhanaz.github.io/Gardian-One/) | 📖 [Full Proposal](https://sobhanaz.github.io/Gardian-One/negahban-proposal.html) | 🎯 [Business Case](https://sobhanaz.github.io/Gardian-One/negahban-why.html)**
+**🌐 [Live Project](https://sobhanaz.github.io/Gardian-One/) | 📖 [Full Proposal](https://sobhanaz.github.io/Gardian-One/negahban-proposal.html) | ⬇️ [Download PDF](https://sobhanaz.github.io/Gardian-One/negahban-proposal.pdf) | 🎯 [Business Case](https://sobhanaz.github.io/Gardian-One/negahban-why.html)**
 
 **📚 [فارسی](README.fa.md) | English**
 
