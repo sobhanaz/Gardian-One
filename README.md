@@ -75,6 +75,8 @@ Negahban/
 ├── pricing.js                      # Prices: the one place to change them
 ├── check-prices.js                 # `node check-prices.js` finds stale prices
 ├── live-rate.js                    # Live dollar rate and total (landing page, proposal)
+├── building-3d.js                  # 3D model of the sample building (proposal)
+├── building-3d.png                 # Still image of the 3D model (PDF, slides)
 ├── favicon.svg                     # Project icon
 ├── negahban-proposal.pdf           # Exportable proposal (PDF)
 ├── negahban-proposal.docx          # Exportable proposal (Word)
@@ -179,6 +181,8 @@ The development cost is one-time — a second building only needs the deployment
 ├── pricing.js                      # Prices: the one place to change them
 ├── check-prices.js                 # `node check-prices.js` finds stale prices
 ├── live-rate.js                    # Live dollar rate and total (landing page, proposal)
+├── building-3d.js                  # 3D model of the sample building (proposal)
+├── building-3d.png                 # Still image of the 3D model (PDF, slides)
 ├── favicon.svg                     # Shared brand shield favicon
 ├── negahban-pitch.pptx             # Pitch deck
 ├── negahban-proposal.pdf / .docx   # Exported proposal
@@ -341,7 +345,7 @@ See [LICENSE](LICENSE) file for full terms.
 - **Live Site:** https://sobhanaz.github.io/Gardian-One/
 - **Repository:** https://github.com/sobhanaz/Gardian-One
 - **Author:** [Sobhan Azimzadeh](https://github.com/sobhanaz)
-- **Contact:** +98 905 843 2452 (phone, WhatsApp) | tecsoteamdev@gmail.com | [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
+- **Contact:** +98 905 843 2452 (phone, WhatsApp) | sobhan.gjhav.azimzadeh@gmail.com | [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
 
 ---
 
