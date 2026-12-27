@@ -74,6 +74,7 @@ Negahban/
 ├── content.js                      # محتوای مشترک و ابزارها
 ├── pricing.js                      # قیمت ها: تنها جای تغییر عدد
 ├── check-prices.js                 # پیدا کردن قیمت های قدیمی با node check-prices.js
+├── live-rate.js                    # نرخ لحظه ای دلار و جمع کل (صفحه اصلی و پروپوزال)
 ├── favicon.svg                     # آیکن پروژه
 ├── negahban-proposal.pdf           # خروجی پروپوزال (PDF)
 ├── negahban-proposal.docx          # خروجی پروپوزال (Word)
@@ -177,6 +178,7 @@ Negahban/
 ├── content.js                      # منبع واحد محتوای پروپوزال
 ├── pricing.js                      # قیمت ها: تنها جای تغییر عدد
 ├── check-prices.js                 # پیدا کردن قیمت های قدیمی با node check-prices.js
+├── live-rate.js                    # نرخ لحظه ای دلار و جمع کل (صفحه اصلی و پروپوزال)
 ├── favicon.svg                     # آیکن مشترک برند
 ├── negahban-pitch.pptx             # فایل ارائه
 ├── negahban-proposal.pdf / .docx   # خروجی های پروپوزال

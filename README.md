@@ -74,6 +74,7 @@ Negahban/
 ├── content.js                      # Shared content & utilities
 ├── pricing.js                      # Prices: the one place to change them
 ├── check-prices.js                 # `node check-prices.js` finds stale prices
+├── live-rate.js                    # Live dollar rate and total (landing page, proposal)
 ├── favicon.svg                     # Project icon
 ├── negahban-proposal.pdf           # Exportable proposal (PDF)
 ├── negahban-proposal.docx          # Exportable proposal (Word)
@@ -177,6 +178,7 @@ The development cost is one-time — a second building only needs the deployment
 ├── content.js                      # Single source of proposal content
 ├── pricing.js                      # Prices: the one place to change them
 ├── check-prices.js                 # `node check-prices.js` finds stale prices
+├── live-rate.js                    # Live dollar rate and total (landing page, proposal)
 ├── favicon.svg                     # Shared brand shield favicon
 ├── negahban-pitch.pptx             # Pitch deck
 ├── negahban-proposal.pdf / .docx   # Exported proposal

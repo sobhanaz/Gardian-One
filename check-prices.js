@@ -27,3 +27,16 @@ for(const [f,list] of Object.entries(want)){
 }
 if(bad.length){console.error('قیمت قدیمی یا جاافتاده:\n'+bad.join('\n'));process.exit(1);}
 console.log(`OK: ${Object.keys(want).length} files match pricing.js (${bn(t.grand)} میلیارد تومان, ${usd(t.grand)})`);
+
+// نرخ لحظه‌ای: تبدیل ریال، منبع پشتیبان، و رد کردن عدد خراب
+(async()=>{
+  const {liveRate}=require('./live-rate.js');
+  const run=(nobitex,bitpin)=>{global.fetch=async u=>{const v=u.includes('nobitex')?nobitex:bitpin;if(v==null)throw 0;
+    return {json:async()=>u.includes('nobitex')?{stats:{'usdt-rls':{latest:v}}}:[{symbol:'USDT_IRT',price:v}]};};return liveRate();};
+  const r=PRICING.rate;
+  assert.strictEqual((await run(String(r*10),null)).rate,r);
+  assert.deepStrictEqual(await run(null,String(r)),{src:'بیت‌پین',rate:r});
+  assert.strictEqual((await run('0',String(r))).src,'بیت‌پین');
+  assert.strictEqual(await run(String(r),'abc'),null);
+  console.log('OK: live rate');
+})().catch(e=>{console.error(e);process.exit(1);});

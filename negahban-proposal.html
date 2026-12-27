@@ -273,6 +273,10 @@ table.kv td{padding:11px 14px;border-bottom:1px solid var(--line)}
   .contact-sheet{min-height:215mm}
 }
 
+#live-rate{background:#e8f8fb;color:#16202B;border-right:4px solid #15B5CB;border-radius:8px;padding:14px 18px;margin:16px 0;line-height:2;font-size:15px}
+#live-rate:empty{display:none}
+#live-rate small{display:block;color:#5B6B7A;font-size:12.5px;line-height:1.9}
+@media print{#live-rate{display:none}}
 </style>
 </head>
 <body>
@@ -1303,6 +1307,7 @@ table.kv td{padding:11px 14px;border-bottom:1px solid var(--line)}
     <div class="sec-head"><div class="eyebrow">فصل دوم — بوم مدل کسب‌وکار</div><h2>برآورد سرمایه‌گذاری و شرایط پرداخت</h2><span class="sec-underline"></span></div>
     <div class="sec-body"><p>این برآورد برای ساختمان نمونهٔ ۱۱ طبقه (۵۰۰ کارمند، ۲۰۰ مراجعهٔ روزانه، حدود ۱۱۰ دوربین) و با قیمت‌های ۶ دی ۱۴۰۵ تهیه شده است. ریز همهٔ اقلام در ماشین‌حساب هزینه قابل مشاهده و تغییر است.</p>
 <div class="table-wrap"><table class="grid"><thead><tr><th style="width:56%">شرح</th><th style="width:26%">مبلغ (میلیارد تومان)</th><th style="width:18%">سهم</th></tr></thead><tbody><tr><td>تجهیزات و زیرساخت فیزیکی</td><td>~۲۶٫۸</td><td>۵۰٪</td></tr><tr><td>نصب، کابل‌کشی و اجرا</td><td>~۲٫۱</td><td>۴٪</td></tr><tr><td>ترخیص، گمرک و حمل (واردات)</td><td>~۴٫۰</td><td>۸٪</td></tr><tr><td>عملیات و سرویس سال اول</td><td>~۲٫۵</td><td>۵٪</td></tr><tr><td>هزینه‌های جانبی</td><td>~۰٫۶</td><td>۱٪</td></tr><tr><td>ذخیرهٔ احتیاط (۱۰٪)</td><td>~۳٫۶</td><td>۷٪</td></tr><tr><td><b>جمع هزینهٔ استقرار این ساختمان</b></td><td><b>~۳۹٫۷</b></td><td><b>۷۵٪</b></td></tr><tr><td>توسعهٔ پلتفرم (یک‌بار)</td><td>~۱۳٫۴</td><td>۲۵٪</td></tr><tr><td><b>جمع کل</b></td><td><b>~۵۳٫۱</b></td><td><b>۱۰۰٪</b></td></tr></tbody></table></div>
+<div id="live-rate" aria-live="polite"></div>
 <h3>برنامهٔ پرداخت مرحله‌ای</h3>
 <div class="table-wrap"><table class="grid"><thead><tr><th style="width:12%">مرحله</th><th style="width:50%">رویداد تحویل</th><th style="width:14%">درصد</th><th style="width:24%">مبلغ (میلیارد تومان)</th></tr></thead><tbody><tr><td>۱</td><td>عقد قرارداد و پیش‌پرداخت</td><td>۲۵٪</td><td>~۱۳٫۳</td></tr><tr><td>۲</td><td>تأمین و تحویل تجهیزات در محل</td><td>۲۵٪</td><td>~۱۳٫۳</td></tr><tr><td>۳</td><td>تحویل نسخهٔ اولیه (MVP/پایلوت)</td><td>۱۵٪</td><td>~۸٫۰</td></tr><tr><td>۴</td><td>نصب و راه‌اندازی میدانی</td><td>۲۰٪</td><td>~۱۰٫۶</td></tr><tr><td>۵</td><td>تست، آموزش و تحویل نهایی</td><td>۱۵٪</td><td>~۸٫۰</td></tr></tbody></table></div>
 <h3>مبنای قیمت و اعتبار پیشنهاد</h3>
@@ -1753,5 +1758,7 @@ table.kv td{padding:11px 14px;border-bottom:1px solid var(--line)}
       <div class="footer-note">این سند، یک اثر محفوظ الحقوق است و استفاده از آن صرفاً برای مقاصد توافق‌شدهٔ میان طرفین مجاز است.</div>
     </div>
 </div>
+<script src="pricing.js"></script>
+<script src="live-rate.js"></script>
 </body>
 </html>
