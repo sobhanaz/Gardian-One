@@ -75,6 +75,8 @@ Negahban/
 ├── pricing.js                      # قیمت ها: تنها جای تغییر عدد
 ├── check-prices.js                 # پیدا کردن قیمت های قدیمی با node check-prices.js
 ├── live-rate.js                    # نرخ لحظه ای دلار و جمع کل (صفحه اصلی و پروپوزال)
+├── building-3d.js                  # مدل سه بعدی ساختمان نمونه (پروپوزال)
+├── building-3d.png                 # تصویر ثابت مدل سه بعدی (PDF و اسلاید)
 ├── favicon.svg                     # آیکن پروژه
 ├── negahban-proposal.pdf           # خروجی پروپوزال (PDF)
 ├── negahban-proposal.docx          # خروجی پروپوزال (Word)
@@ -179,6 +181,8 @@ Negahban/
 ├── pricing.js                      # قیمت ها: تنها جای تغییر عدد
 ├── check-prices.js                 # پیدا کردن قیمت های قدیمی با node check-prices.js
 ├── live-rate.js                    # نرخ لحظه ای دلار و جمع کل (صفحه اصلی و پروپوزال)
+├── building-3d.js                  # مدل سه بعدی ساختمان نمونه (پروپوزال)
+├── building-3d.png                 # تصویر ثابت مدل سه بعدی (PDF و اسلاید)
 ├── favicon.svg                     # آیکن مشترک برند
 ├── negahban-pitch.pptx             # فایل ارائه
 ├── negahban-proposal.pdf / .docx   # خروجی های پروپوزال
@@ -343,7 +347,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 - **سایت زنده:** https://sobhanaz.github.io/Gardian-One/
 - **مخزن:** https://github.com/sobhanaz/Gardian-One
 - **نویسنده:** [Sobhan Azimzadeh](https://github.com/sobhanaz)
-- **ارتباط:** ۰۹۰۵۸۴۳۲۴۵۲ (تلفن و واتساپ) | tecsoteamdev@gmail.com | [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
+- **ارتباط:** ۰۹۰۵۸۴۳۲۴۵۲ (تلفن و واتساپ) | sobhan.gjhav.azimzadeh@gmail.com | [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
 
 ---
 

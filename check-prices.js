@@ -20,6 +20,11 @@ const want={
   'negahban-cost-calculator.html':['src="pricing.js"',`id="rate" type="number" value="${PRICING.rate}"`],
   'README.md':readme, 'README.fa.md':readme,
 };
+// تعداد تجهیزات مدل سه‌بعدی باید با فهرست قیمت یکی باشد
+const {layout,DEVICES}=require('./building-3d.js'), items=PRICING.hw.flatMap(c=>c.items), placed=layout();
+for(const [k,[name,,item]] of Object.entries(DEVICES))
+  assert.strictEqual(placed.filter(d=>d[0]===k).length,items.find(i=>i.n.startsWith(item)).q,`مدل سه‌بعدی: ${name}`);
+
 const bad=[];
 for(const [f,list] of Object.entries(want)){
   const txt=fs.readFileSync(f,'utf8');
