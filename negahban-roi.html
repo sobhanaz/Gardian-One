@@ -78,9 +78,9 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--
     <div class="f"><label>تعداد نگهبان — مدل سنتی</label><input id="gT" type="number" value="9"><div class="u">پوشش ۲۴ ساعته، چند شیفت</div></div>
     <div class="f"><label>تعداد نگهبان — با نگاهبان</label><input id="gN" type="number" value="4"><div class="u">کاهش نیرو با اتوماسیون</div></div>
     <div class="f"><label>هزینهٔ ماهانهٔ هر نگهبان (تومان)</label><input id="gCost" type="number" value="35000000"><div class="u">حقوق + بیمه + سربار</div></div>
-    <div class="f"><label>هزینهٔ استقرار نگاهبان — یک‌بار (تومان)</label><input id="deploy" type="number" value="21416824000"><div class="u">سخت‌افزار + نصب + راه‌اندازی</div></div>
-    <div class="f"><label>هزینهٔ عملیات سالانهٔ نگاهبان (تومان)</label><input id="ops" type="number" value="1648160000"><div class="u">پشتیبانی، برق، نگهداری</div></div>
-    <div class="f"><label>ارزش کاهش ریسک/خسارت سالانه (تومان)</label><input id="risk" type="number" value="2500000000"><div class="u">پیشگیری از سرقت/حادثه/تقلب</div></div>
+    <div class="f"><label>هزینهٔ استقرار نگاهبان — یک‌بار (تومان)</label><input id="deploy" type="number"><div class="u">سخت‌افزار + نصب + راه‌اندازی</div></div>
+    <div class="f"><label>هزینهٔ عملیات سالانهٔ نگاهبان (تومان)</label><input id="ops" type="number"><div class="u">پشتیبانی، برق، نگهداری</div></div>
+    <div class="f"><label>ارزش کاهش ریسک/خسارت سالانه (تومان)</label><input id="risk" type="number" value="3000000000"><div class="u">پیشگیری از سرقت/حادثه/تقلب</div></div>
   </div>
 
   <div class="cards">
@@ -103,11 +103,14 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--
   </ul>
 </div>
 </div>
+<script src="pricing.js"></script>
 <script>
 const fa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const fmt=n=>fa(Math.round(n||0).toLocaleString('en-US'));
 const mld=n=>fa(((n||0)/1e9).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}));
-const DEF={horizon:7,gT:9,gN:4,gCost:35000000,deploy:21416824000,ops:1648160000,risk:2500000000};
+// عملیات سال اول از «استقرار» کم می‌شود، چون پایین‌تر هر سال جدا حساب می‌شود
+const T=priceTotals(PRICING);
+const DEF={horizon:7,gT:9,gN:4,gCost:35000000,deploy:Math.round(T.deploy-T.ops*(1+PRICING.cont/100)),ops:Math.round(T.ops),risk:3000000000};
 const ids=Object.keys(DEF);
 function read(){const o={};ids.forEach(k=>o[k]=parseFloat(document.getElementById(k).value)||0);return o;}
 function resetAll(){ids.forEach(k=>document.getElementById(k).value=DEF[k]);recalc();}
@@ -140,14 +143,14 @@ function recalc(){
     net.push((annualBenefit*y-v.deploy)/1e9);
   }
   const netH=annualBenefit*v.horizon-v.deploy;
-  document.getElementById('oNet').textContent=mld(netH*1e9)+' میلیارد';
+  document.getElementById('oNet').textContent=mld(netH)+' میلیارد تومان';
   document.getElementById('oNetU').textContent= netH>=0? 'سرمایه بازگشته است':'هنوز در دورهٔ بازگشت';
   document.getElementById('oNet').className='v '+(netH>=0?'cyan':'');
   chCash.data.labels=labels;chCash.data.datasets[0].data=cumT;chCash.data.datasets[1].data=cumN;chCash.update();
   chNet.data.labels=labels;chNet.data.datasets[0].data=net;chNet.update();
 }
 ids.forEach(k=>document.getElementById(k).addEventListener('input',recalc));
-initCharts();recalc();
+initCharts();resetAll();
 </script>
 </body>
 </html>

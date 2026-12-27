@@ -126,14 +126,14 @@ ul.bul li::before{content:"";position:absolute;right:2px;top:9px;width:7px;heigh
 <!-- 1 RATE -->
 <section id="rate">
   <h2><span class="sn">۱</span>جدول نرخ تبدیل (دلار ← تومان)</h2>
-  <p>هزینهٔ بخش وارداتی پروژه (سخت‌افزار: <b>$۸۴٬۵۲۰</b>) با نرخ دلار تغییر می‌کند؛ هزینه‌های ریالی (نصب، توسعه، عملیات، جانبی) ثابت‌اند. جدول زیر، جمع‌ها را در نرخ‌های مختلف نشان می‌دهد. مبدّل پایین هم برای تبدیل سریع است.</p>
+  <p>هزینهٔ بخش وارداتی پروژه (سخت‌افزار: <b id="hwUsd">—</b>) با نرخ دلار تغییر می‌کند؛ هزینه‌های ریالی (نصب، توسعه، عملیات، جانبی) ثابت‌اند. جدول زیر، جمع‌ها را در نرخ‌های مختلف نشان می‌دهد. مبدّل پایین هم برای تبدیل سریع است.</p>
   <div class="conv">
-    <div class="f"><label>مبلغ (دلار)</label><input id="cvUsd" type="number" value="84520"></div>
-    <div class="f"><label>نرخ دلار (تومان)</label><input id="cvRate" type="number" value="160000" step="1000"></div>
+    <div class="f"><label>مبلغ (دلار)</label><input id="cvUsd" type="number"></div>
+    <div class="f"><label>نرخ دلار (تومان)</label><input id="cvRate" type="number" step="1000"></div>
     <div class="out"><div class="muted">معادل تومانی</div><div class="big"><span id="cvOut">—</span> تومان</div></div>
   </div>
   <div class="tw"><table><thead><tr><th>نرخ دلار (تومان)</th><th>سخت‌افزار (تومان)</th><th>هزینهٔ استقرار (تومان)</th><th>جمع کل پروژه (تومان)</th><th>جمع کل (معادل دلار)</th></tr></thead><tbody id="rateBody"></tbody></table></div>
-  <div class="note">سطر برجسته، نرخ پایه (۱۶۰٬۰۰۰ تومان) است. با افزایش نرخ دلار، فقط بخش سخت‌افزار و اقلام وابسته (گمرک ۱۵٪، یدکی ۵٪) رشد می‌کنند.</div>
+  <div class="note">سطر برجسته، نرخ پایه (۲۸۷٬۰۰۰ تومان، ۶ دی ۱۴۰۵) است. با افزایش نرخ دلار، فقط بخش سخت‌افزار و اقلام وابسته (گمرک ۱۵٪، یدکی ۵٪) رشد می‌کنند.</div>
 </section>
 
 <!-- 2 SENSITIVITY -->
@@ -259,35 +259,38 @@ ul.bul li::before{content:"";position:absolute;right:2px;top:9px;width:7px;heigh
 
 </main>
 </div>
-<div class="foot">ارقام مالی تخمینی و هماهنگ با فایل ساختار هزینه‌اند (دلار = ۱۶۰٬۰۰۰ تومان). برای محاسبهٔ کامل و ویرایش، از فایل ماشین‌حساب هزینه استفاده کنید.</div>
+<div class="foot">ارقام مالی تخمینی و هماهنگ با فایل ساختار هزینه‌اند (دلار = ۲۸۷٬۰۰۰ تومان). برای محاسبهٔ کامل و ویرایش، از فایل ماشین‌حساب هزینه استفاده کنید.</div>
 
+<script src="pricing.js"></script>
 <script>
 const fa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const fmt=n=>fa(Math.round(n||0).toLocaleString('en-US'));
 const mld=n=>fa(((n||0)/1e9).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}));
 // model
-const HW_USD=84520, INSTALL=1.74e9, MISC=0.53e9, OPS_FIX=0.972e9, DEV=7.66e9, CUST=0.15, CONT=0.10, SPARE=0.05;
-function totals(rate, hwUsd=HW_USD, dev=DEV, cont=CONT){
-  const hwT=hwUsd*rate, customs=CUST*hwT, ops=OPS_FIX+SPARE*hwT;
-  const sub=hwT+INSTALL+customs+ops+MISC, contg=cont*sub, deploy=sub+contg, grand=deploy+dev;
-  return {hwT,deploy,grand};
+function totals(rate,hw=1,dev=1,cont=1){
+  return priceTotals({...PRICING,rate,cont:PRICING.cont*cont,
+    hw:PRICING.hw.map(c=>({items:c.items.map(it=>({q:it.q,u:it.u*hw}))})),
+    team:PRICING.team.map(x=>({...x,r:x.r*dev}))});
 }
+const BASE=PRICING.rate, HW_USD=totals(BASE).hwUsd;
+document.getElementById('hwUsd').textContent='$'+fmt(HW_USD);
+document.getElementById('cvUsd').value=HW_USD;document.getElementById('cvRate').value=BASE;
 // 1 conversion
 function conv(){const u=+document.getElementById('cvUsd').value||0,r=+document.getElementById('cvRate').value||0;
   document.getElementById('cvOut').textContent=fmt(u*r);}
 ['cvUsd','cvRate'].forEach(id=>document.getElementById(id).addEventListener('input',conv));
-const rates=[150000,160000,170000,180000,190000,200000,210000,220000];
+const rates=[240000,260000,BASE,300000,320000,340000,360000,400000];
 document.getElementById('rateBody').innerHTML=rates.map(r=>{
-  const t=totals(r);const base=r===160000;
+  const t=totals(r);const base=r===BASE;
   return `<tr class="${base?'base':''}"><td>${fmt(r)}</td><td>${fmt(t.hwT)}</td><td>${fmt(t.deploy)}</td><td>${fmt(t.grand)}</td><td>$${fmt(t.grand/r)}</td></tr>`;
 }).join('');
 // 2 sensitivity
-const baseG=totals(160000).grand;
+const baseG=totals(BASE).grand;
 const drivers=[
-  {n:'نرخ دلار',f:p=>totals(160000*(1+p)).grand},
-  {n:'هزینهٔ سخت‌افزار',f:p=>totals(160000,HW_USD*(1+p)).grand},
-  {n:'هزینهٔ توسعه',f:p=>totals(160000,HW_USD,DEV*(1+p)).grand},
-  {n:'ضریب احتیاط',f:p=>totals(160000,HW_USD,DEV,CONT*(1+p)).grand},
+  {n:'نرخ دلار',f:p=>totals(BASE*(1+p)).grand},
+  {n:'هزینهٔ سخت‌افزار',f:p=>totals(BASE,1+p).grand},
+  {n:'هزینهٔ توسعه',f:p=>totals(BASE,1,1+p).grand},
+  {n:'ضریب احتیاط',f:p=>totals(BASE,1,1,1+p).grand},
 ];
 const ps=[-0.2,-0.1,0,0.1,0.2];
 document.getElementById('sensBody').innerHTML=drivers.map(d=>{

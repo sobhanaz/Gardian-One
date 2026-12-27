@@ -72,6 +72,8 @@ Negahban/
 ├── negahban-compliance.html        # حریم خصوصی، انطباق و سوالات متداول
 ├── logo-preview.html               # نمایش هویت بصری برند
 ├── content.js                      # محتوای مشترک و ابزارها
+├── pricing.js                      # قیمت ها: تنها جای تغییر عدد
+├── check-prices.js                 # پیدا کردن قیمت های قدیمی با node check-prices.js
 ├── favicon.svg                     # آیکن پروژه
 ├── negahban-proposal.pdf           # خروجی پروپوزال (PDF)
 ├── negahban-proposal.docx          # خروجی پروپوزال (Word)
@@ -124,15 +126,15 @@ Negahban/
 
 ## برآورد هزینه در یک نگاه
 
-> فرض پایه: **USD = ۱۶۰٬۰۰۰ تومان** (160,000 toman). همه اعداد به صورت زنده در
+> فرض پایه: **USD = ۲۸۷٬۰۰۰ تومان** (287,000 toman، بازار آزاد، ۶ دی ۱۴۰۵). همه اعداد به صورت زنده در
 > [ماشین حساب هزینه](https://sobhanaz.github.io/Gardian-One/negahban-cost-calculator.html) قابل ویرایش هستند.
 
 | آیتم | برآورد |
 |---|---|
-| استقرار هر ساختمان (سخت افزار + نصب + راه اندازی) | ≈ **۲۱٫۴** میلیارد تومان |
-| توسعه پلتفرم (یک باره، قابل سرشکن در چند سایت) | ≈ **۷٫۷** میلیارد تومان |
-| **مجموع کل** | ≈ **۲۹٫۱** میلیارد تومان |
-| عملیات سال اول | ≈ ۱٫۶۵ میلیارد تومان |
+| استقرار هر ساختمان (سخت افزار + نصب + راه اندازی) | ≈ **۳۹٫۷** میلیارد تومان |
+| توسعه پلتفرم (یک باره، قابل سرشکن در چند سایت) | ≈ **۱۳٫۴** میلیارد تومان |
+| **مجموع کل** | ≈ **۵۳٫۱** میلیارد تومان |
+| عملیات سال اول (داخل رقم استقرار) | ≈ ۲٫۵۲ میلیارد تومان |
 
 هزینه توسعه یک باره است و برای ساختمان دوم عمدتاً فقط بخش استقرار مورد نیاز است.
 
@@ -173,6 +175,8 @@ Negahban/
 ├── negahban-supplement.html        # تحلیل حساسیت، BMC، SWOT، فناوری و پیش نیازها
 ├── logo-preview.html               # مدل های لوگو و هویت بصری
 ├── content.js                      # منبع واحد محتوای پروپوزال
+├── pricing.js                      # قیمت ها: تنها جای تغییر عدد
+├── check-prices.js                 # پیدا کردن قیمت های قدیمی با node check-prices.js
 ├── favicon.svg                     # آیکن مشترک برند
 ├── negahban-pitch.pptx             # فایل ارائه
 ├── negahban-proposal.pdf / .docx   # خروجی های پروپوزال
@@ -294,12 +298,11 @@ https://sobhanaz.github.io/Gardian-One/
 
 | مولفه | برآورد هزینه (USD) |
 |-----------|-----------------|
-| سخت افزار و نصب | $134M |
-| توسعه پلتفرم | $48M |
-| عملیات سال اول | $10.3M |
-| **مجموع (تک سایت)** | **$182M** |
+| استقرار هر ساختمان (شامل عملیات سال اول) | $138K |
+| توسعه پلتفرم | $47K |
+| **مجموع (تک سایت)** | **$185K** |
 
-*اعداد بر اساس نرخ USD = 160,000 تومان هستند. برای مدل سازی زنده به [ماشین حساب هزینه](https://sobhanaz.github.io/Gardian-One/negahban-cost-calculator.html) مراجعه کنید.*
+*اعداد بر اساس نرخ USD = 287,000 تومان هستند. برای مدل سازی زنده به [ماشین حساب هزینه](https://sobhanaz.github.io/Gardian-One/negahban-cost-calculator.html) مراجعه کنید.*
 
 هزینه توسعه **یک باره** است؛ برای ساختمان های بعدی عمدتاً فقط هزینه استقرار تکرار می شود.
 
@@ -338,7 +341,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 - **سایت زنده:** https://sobhanaz.github.io/Gardian-One/
 - **مخزن:** https://github.com/sobhanaz/Gardian-One
 - **نویسنده:** [Sobhan Azimzadeh](https://github.com/sobhanaz)
-- **ارتباط:** [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
+- **ارتباط:** ۰۹۰۵۸۴۳۲۴۵۲ (تلفن و واتساپ) | tecsoteamdev@gmail.com | [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
 
 ---
 
@@ -360,11 +363,11 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 **Negahban Project** © 2026 [Sobhan Azimzadeh](https://github.com/sobhanaz)
 
-- **نویسنده:** Sobhan Azimzadeh، CEO @ [TECSO Digital Agency](https://tecso.team/)
+- **نویسنده:** Sobhan Azimzadeh، CEO @ TECSO Digital Agency
 - **مخزن:** [GitHub - Gardian-One](https://github.com/sobhanaz/Gardian-One)
 - **مجوز:** MIT (مطابق فایل [LICENSE](LICENSE))
 - **نسخه های زبانی:** [English](README.md) | [فارسی](README.fa.md)
 
 ---
 
-**ساخته شده با ❤️ توسط [Sobhan Azimzadeh](https://github.com/sobhanaz) | CEO @ [TECSO](https://tecso.team/)**
+**ساخته شده با ❤️ توسط [Sobhan Azimzadeh](https://github.com/sobhanaz) | CEO @ TECSO**

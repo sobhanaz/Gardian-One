@@ -72,6 +72,8 @@ Negahban/
 ├── negahban-compliance.html        # Privacy, compliance & FAQ
 ├── logo-preview.html               # Brand identity showcase
 ├── content.js                      # Shared content & utilities
+├── pricing.js                      # Prices: the one place to change them
+├── check-prices.js                 # `node check-prices.js` finds stale prices
 ├── favicon.svg                     # Project icon
 ├── negahban-proposal.pdf           # Exportable proposal (PDF)
 ├── negahban-proposal.docx          # Exportable proposal (Word)
@@ -124,15 +126,15 @@ Figures throughout the documents are sized for a sample deployment:
 
 ## Cost at a glance
 
-> Base assumption: **USD = ۱۶۰٬۰۰۰ تومان** (160,000 toman). Every number is editable live in the
+> Base assumption: **USD = ۲۸۷٬۰۰۰ تومان** (287,000 toman, free market, 27 Dec 2026). Every number is editable live in the
 > [cost calculator](https://sobhanaz.github.io/Gardian-One/negahban-cost-calculator.html).
 
 | Item | Estimate |
 |---|---|
-| Per-building deployment (hardware + install + commissioning) | ≈ **۲۱٫۴** میلیارد تومان |
-| Platform development (one-time, amortizable across sites) | ≈ **۷٫۷** میلیارد تومان |
-| **Grand total** | ≈ **۲۹٫۱** میلیارد تومان |
-| Year-1 operations | ≈ ۱٫۶۵ میلیارد تومان |
+| Per-building deployment (hardware + install + commissioning) | ≈ **۳۹٫۷** میلیارد تومان |
+| Platform development (one-time, amortizable across sites) | ≈ **۱۳٫۴** میلیارد تومان |
+| **Grand total** | ≈ **۵۳٫۱** میلیارد تومان |
+| Year-1 operations (already inside deployment) | ≈ ۲٫۵۲ میلیارد تومان |
 
 The development cost is one-time — a second building only needs the deployment portion.
 
@@ -173,6 +175,8 @@ The development cost is one-time — a second building only needs the deployment
 ├── negahban-supplement.html        # Sensitivity, BMC, SWOT, tech, prereqs
 ├── logo-preview.html               # Brand / logo models
 ├── content.js                      # Single source of proposal content
+├── pricing.js                      # Prices: the one place to change them
+├── check-prices.js                 # `node check-prices.js` finds stale prices
 ├── favicon.svg                     # Shared brand shield favicon
 ├── negahban-pitch.pptx             # Pitch deck
 ├── negahban-proposal.pdf / .docx   # Exported proposal
@@ -292,12 +296,11 @@ All cost and timeline estimates are **fully editable** in the interactive calcul
 
 | Component | Est. Cost (USD) |
 |-----------|-----------------|
-| Hardware & Installation | $134M |
-| Platform Development | $48M |
-| Year-1 Operations | $10.3M |
-| **Total (Single Site)** | **$182M** |
+| Per-building deployment (includes year-1 operations) | $138K |
+| Platform development | $47K |
+| **Total (single site)** | **$185K** |
 
-*Figures assume USD = 160,000 تومان. See [Cost Calculator](https://sobhanaz.github.io/Gardian-One/negahban-cost-calculator.html) for live modeling.*
+*Figures assume USD = 287,000 تومان. See [Cost Calculator](https://sobhanaz.github.io/Gardian-One/negahban-cost-calculator.html) for live modeling.*
 
 Development cost is **one-time**; subsequent buildings require only deployment costs.
 
@@ -336,7 +339,7 @@ See [LICENSE](LICENSE) file for full terms.
 - **Live Site:** https://sobhanaz.github.io/Gardian-One/
 - **Repository:** https://github.com/sobhanaz/Gardian-One
 - **Author:** [Sobhan Azimzadeh](https://github.com/sobhanaz)
-- **Contact:** [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
+- **Contact:** +98 905 843 2452 (phone, WhatsApp) | tecsoteamdev@gmail.com | [Telegram](https://t.me/sobhanazimzadeh) | [LinkedIn](https://www.linkedin.com/in/sobhan-azimzadeh-b956aa234)
 
 ---
 
@@ -358,11 +361,11 @@ See [LICENSE](LICENSE) file for full terms.
 
 **Negahban Project** © 2026 [Sobhan Azimzadeh](https://github.com/sobhanaz)
 
-- **Author:** Sobhan Azimzadeh, CEO @ [TECSO Digital Agency](https://tecso.team/)
+- **Author:** Sobhan Azimzadeh, CEO @ TECSO Digital Agency
 - **Repository:** [GitHub - Gardian-One](https://github.com/sobhanaz/Gardian-One)
 - **License:** MIT (See [LICENSE](LICENSE) file)
 - **Available in:** [English](README.md) | [فارسی](README.fa.md)
 
 ---
 
-**Built with ❤️ by [Sobhan Azimzadeh](https://github.com/sobhanaz) | CEO @ [TECSO](https://tecso.team/)**
+**Built with ❤️ by [Sobhan Azimzadeh](https://github.com/sobhanaz) | CEO @ TECSO**
