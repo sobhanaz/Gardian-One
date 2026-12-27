@@ -125,7 +125,7 @@ tr.tot td{background:var(--navy);color:#fff;font-weight:800}
 </header>
 
 <div class="controls">
-  <div class="ctrl"><label>نرخ دلار (تومان)</label><input id="rate" type="number" value="160000" step="1000"></div>
+  <div class="ctrl"><label>نرخ دلار (تومان)</label><input id="rate" type="number" value="287000" step="1000"></div>
   <div class="ctrl"><label>ضریب احتیاط ٪</label><input id="cont" class="pct" type="number" value="10" step="1"></div>
   <div class="ctrl"><label>گمرک/ترخیص ٪</label><input id="cust" class="pct" type="number" value="15" step="1"></div>
   <div class="btns">
@@ -246,89 +246,18 @@ tr.tot td{background:var(--navy);color:#fff;font-weight:800}
 </div>
 </div>
 
+<script src="pricing.js"></script>
 <script>
 const PAL=['#0F2A4A','#15B5CB','#23A65B','#E8A317','#7C5CFC','#E23B3B','#4dd7e6','#0E7E91','#9AD9E3','#1E8E4E'];
 const fa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const fmt=n=>fa(Math.round(n||0).toLocaleString('en-US'));
 const mld=n=>fa(((n||0)/1e9).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
 
-const DEFAULT={
- rate:160000, cont:10, cust:15,
- hw:[
-  {cat:'دوربین و تصویربرداری',items:[
-    {n:'دوربین تشخیص چهره (۴–۸MP، IR)',s:'Hikvision/Dahua DeepInView',q:35,u:200},
-    {n:'دوربین نظارتی عمومی (PoE)',s:'Hikvision/Dahua/Uniview',q:75,u:90},
-    {n:'هوزینگ/پایه/لوازم دوربین خاص',s:'—',q:20,u:25}]},
-  {cat:'سرور و پردازش',items:[
-    {n:'سرور هوش مصنوعی (۳۲C/۱۲۸GB + GPU)',s:'Supermicro + RTX A4000/A5000',q:1,u:9000},
-    {n:'GPU حرفه‌ای اضافی',s:'RTX A4000/L4',q:1,u:2500},
-    {n:'سرور اپلیکیشن و پایگاه‌داده',s:'Dell/HP رک‌مونت',q:1,u:3500}]},
-  {cat:'ذخیره‌سازی (آرشیو ۳۰ روز)',items:[
-    {n:'شاسی ذخیره‌سازی / NVR سازمانی',s:'Synology/QNAP/Server',q:1,u:2800},
-    {n:'هارد Surveillance ۱۸TB',s:'WD Purple Pro / SkyHawk',q:12,u:300}]},
-  {cat:'مکان‌یابی داخلی RTLS (BLE)',items:[
-    {n:'گیت‌وی/بیکن BLE',s:'—',q:30,u:90},
-    {n:'تگ امنیتی مکان‌یاب',s:'—',q:30,u:35}]},
-  {cat:'کنترل تردد و بیومتریک',items:[
-    {n:'ترمینال اسکنر چهره + اثر انگشت',s:'ZKTeco/Hikvision',q:18,u:300},
-    {n:'گیت تردد (Turnstile)',s:'ZKTeco/Came',q:4,u:2000},
-    {n:'کنترلر درب + قفل برقی + ریدر',s:'—',q:20,u:150}]},
-  {cat:'شبکه و برق',items:[
-    {n:'سوئیچ PoE+ ۴۸ پورت مدیریتی',s:'Cisco/Mikrotik/HP',q:4,u:800},
-    {n:'سوئیچ Core',s:'Cisco/Mikrotik',q:1,u:1000},
-    {n:'رک سرور ۴۲U + PDU',s:'—',q:1,u:1200},
-    {n:'رک/پچ‌پنل طبقات',s:'—',q:11,u:120},
-    {n:'UPS آنلاین سرور (۶kVA)',s:'APC/Eaton',q:1,u:2500},
-    {n:'UPS کوچک کلوزت شبکه',s:'—',q:5,u:300}]},
-  {cat:'کابل و متعلقات نصب',items:[
-    {n:'کابل Cat6 + داکت + کانکتور (کل پروژه)',s:'متریال',q:1,u:10000},
-    {n:'فیبر نوری بین طبقات (متریال)',s:'—',q:1,u:1500},
-    {n:'متعلقات نصب (براکت، تغذیه، لیبل)',s:'—',q:1,u:2500}]},
-  {cat:'اتاق کنترل و پایش',items:[
-    {n:'ورک‌استیشن پایش + ۲ مانیتور',s:'—',q:2,u:1250},
-    {n:'نمایشگر دیواری اتاق کنترل',s:'—',q:1,u:1500}]},
- ],
- inst:[
-  {n:'کابل‌کشی، ترمینیشن و پچ',unit:'نفر-روز',q:100,r:4500000},
-  {n:'نصب دوربین/اسکنر/گیت‌وی/گیت',unit:'نفر-روز',q:60,r:5000000},
-  {n:'برق‌کاری، UPS و رک',unit:'نفر-روز',q:25,r:6000000},
-  {n:'پیکربندی شبکه و سرور (میدانی)',unit:'نفر-روز',q:30,r:8000000},
-  {n:'کالیبراسیون دوربین/RTLS و تست',unit:'نفر-روز',q:25,r:8000000},
-  {n:'حمل و نقل و جابجایی تجهیزات',unit:'مقطوع',q:1,r:120000000},
-  {n:'سرپرستی و مدیریت نصب',unit:'نفر-روز',q:40,r:7000000},
- ],
- team:[
-  {role:'مدیر پروژه (PM)',c:1,m:12,r:100000000},
-  {role:'توسعه‌دهندهٔ Backend — Go',c:2,m:12,r:90000000},
-  {role:'مهندس هوش مصنوعی/بینایی ماشین',c:1,m:10,r:120000000},
-  {role:'توسعه‌دهندهٔ موبایل (Flutter)',c:1,m:8,r:80000000},
-  {role:'توسعه‌دهندهٔ Frontend (React)',c:1,m:8,r:75000000},
-  {role:'مهندس DevOps',c:1,m:9,r:90000000},
-  {role:'طراح UI/UX',c:1,m:4,r:60000000},
-  {role:'کارشناس تست (QA)',c:1,m:8,r:60000000},
-  {role:'کارشناس امنیت (مشاوره)',c:1,m:3,r:110000000},
- ],
- ops:[
-  {n:'اینترنت/لینک اختصاصی',q:12,r:6000000},
-  {n:'برق مصرفی (سرور+دوربین+شبکه)',q:12,r:9000000},
-  {n:'پشتیبانی و نگهداری (تیم)',q:12,r:60000000},
-  {n:'سرویس پیامک هشدار',q:12,r:2500000},
-  {n:'پشتیبان‌گیری/فضای ابری (اختیاری)',q:12,r:3000000},
-  {n:'دامنه و گواهی SSL (سالانه)',q:1,r:6000000},
- ],
- misc:[
-  {n:'حقوقی، قرارداد و NDA',a:120000000},
-  {n:'بیمه',a:90000000},
-  {n:'آموزش کاربران و راهبران',a:90000000},
-  {n:'مستندسازی و تحویل پروژه',a:70000000},
-  {n:'برندینگ و اقلام راهنما/تابلو',a:60000000},
-  {n:'اقلام مصرفی و متفرقه',a:100000000},
- ],
-};
+const DEFAULT=PRICING;
 let M=load()||clone(DEFAULT);
 function clone(o){return JSON.parse(JSON.stringify(o));}
-function save(){try{localStorage.setItem('negahban_cost',JSON.stringify(M));}catch(e){}}
-function load(){try{const s=localStorage.getItem('negahban_cost');return s?JSON.parse(s):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem('negahban_cost_v2',JSON.stringify(M));}catch(e){}}
+function load(){try{const s=localStorage.getItem('negahban_cost_v2');return s?JSON.parse(s):null;}catch(e){return null;}}
 function resetAll(){M=clone(DEFAULT);syncControls();renderAll();recalc();save();}
 
 /* ---------- render editable tables ---------- */
@@ -455,18 +384,13 @@ function recalc(){
     });
     setT('hsubd_'+ci,cd); setT('hsubt_'+ci,cd*rate); catTot.push(cd*rate); hwUsd+=cd;
   });
-  const hwT=hwUsd*rate;
+  const {hwT,inst,team,spares,ops,misc,cust,subtotal,cont,deploy,grand}=priceTotals(M);
   setT('hwGrandD',hwUsd); setT('hwGrandT',hwT);
-  let inst=0;M.inst.forEach((it,i)=>{const s=it.q*it.r;inst+=s;setT('insum_'+i,s);});setT('instTot',inst);
-  let team=0;M.team.forEach((it,i)=>{const pm=it.c*it.m;const s=pm*it.r;team+=s;setT('tpm_'+i,pm);setT('tsum_'+i,s);});setT('teamTot',team);
-  let ops=0;M.ops.forEach((it,i)=>{const s=it.q*it.r;ops+=s;setT('opsum_'+i,s);});
-  const spares=0.05*hwT;setT('opSpares',spares);ops+=spares;setT('opsTot',ops);
-  let misc=0;M.misc.forEach(it=>misc+=it.a);setT('miscTot',misc);
-  const cust=hwT*((M.cust||0)/100);
-  const subtotal=hwT+inst+cust+ops+misc;
-  const cont=subtotal*((M.cont||0)/100);
-  const deploy=subtotal+cont;
-  const grand=deploy+team;
+  M.inst.forEach((it,i)=>setT('insum_'+i,it.q*it.r));setT('instTot',inst);
+  M.team.forEach((it,i)=>{const pm=it.c*it.m;setT('tpm_'+i,pm);setT('tsum_'+i,pm*it.r);});setT('teamTot',team);
+  M.ops.forEach((it,i)=>setT('opsum_'+i,it.q*it.r));
+  setT('opSpares',spares);setT('opsTot',ops);
+  setT('miscTot',misc);
   // summary cards
   setT('sGrand',grand);document.getElementById('sGrandMld').textContent=mld(grand);setT('sGrandUsd',grand/rate);
   setT('sDeploy',deploy);setT('sDeployUsd',deploy/rate);

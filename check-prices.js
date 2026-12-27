@@ -1,0 +1,29 @@
+// node check-prices.js — خطا می‌دهد اگر عددی در صفحه‌ها با pricing.js نخواند.
+const fs=require('fs'),assert=require('assert');
+const {PRICING,priceTotals}=require('./pricing.js');
+
+// فرمول، با یک نمونهٔ کوچک که دستی حساب شده است
+const s=priceTotals({rate:10,cust:10,cont:10,hw:[{items:[{q:2,u:5}]}],inst:[{q:1,r:50}],team:[{c:1,m:2,r:5}],ops:[{q:1,r:15}],misc:[{a:10}]});
+assert.deepStrictEqual([s.ops,s.subtotal,s.deploy,s.grand],[20,190,209,219]);
+
+const fa=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫').replace(/,/g,'٬');
+const t=priceTotals(PRICING), bn=(v,d=1)=>fa((v/1e9).toFixed(d));
+const rate=fa(PRICING.rate.toLocaleString('en-US')), usd=v=>`$${Math.round(v/PRICING.rate/1000)}K`;
+const main=[t.deploy,t.team,t.grand].map(v=>bn(v));
+const parts=[t.hwT,t.inst,t.cust,t.ops,t.misc,t.cont].map(v=>'~'+bn(v));
+const pays=[25,15,20].map(p=>'~'+bn(t.grand*p/100));
+const readme=[rate,...main,bn(t.ops,2),...[t.deploy,t.team,t.grand].map(usd)];
+const want={
+  'negahban-proposal.html':[rate,...main,...parts,...pays], 'content.js':[rate,...main,...parts,...pays],
+  'negahban-commercial.html':[rate,...main,...parts,...pays], 'negahban-onepager.html':[rate,...main],
+  'negahban-supplement.html':[rate,'src="pricing.js"'], 'negahban-roi.html':['src="pricing.js"'],
+  'negahban-cost-calculator.html':['src="pricing.js"',`id="rate" type="number" value="${PRICING.rate}"`],
+  'README.md':readme, 'README.fa.md':readme,
+};
+const bad=[];
+for(const [f,list] of Object.entries(want)){
+  const txt=fs.readFileSync(f,'utf8');
+  for(const w of list) if(!txt.includes(w)) bad.push(`${f}: ${w}`);
+}
+if(bad.length){console.error('قیمت قدیمی یا جاافتاده:\n'+bad.join('\n'));process.exit(1);}
+console.log(`OK: ${Object.keys(want).length} files match pricing.js (${bn(t.grand)} میلیارد تومان, ${usd(t.grand)})`);
